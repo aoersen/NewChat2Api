@@ -13,9 +13,10 @@ target/
 # Local tooling / environment (not for public repo)
 .reasonix/
 reasonix.toml
+.zcode/
 docs/
 sh/
-nginx.conf
+/nginx.conf
 onlinelogs/
 qwen网页/
 log

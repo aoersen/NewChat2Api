@@ -132,6 +132,41 @@ curl 'http://127.0.0.1:8080/v1/models' -H 'Authorization: Bearer c2a_xxx'
 - `enable_thinking: false` — 快速模式
 - 不传 — 使用管理后台配置的默认值
 
+## Docker 部署
+
+后端 + 管理后台 + MySQL 已支持一键 Docker 部署（仅 `reporter-electron` 是桌面程序，需在本地运行）。
+
+### 1. 准备配置
+
+```bash
+cp .env.example .env
+# 编辑 .env：必改 MYSQL_ROOT_PASSWORD、CHAT2API_ENCRYPTION_KEY、
+#          CHAT2API_ADMIN_PASSWORD、CHAT2API_JWT_SECRET
+```
+
+### 2. 一键启动
+
+```bash
+docker compose up -d --build
+```
+
+启动后：
+
+- 管理后台：`http://服务器IP`（默认端口 80，可用 `WEB_PORT` 修改）
+- 后端接口：`http://服务器IP:8080`（可用 `BACKEND_PORT` 修改，**reporter 客户端连这个地址**）
+
+数据持久化在 Docker volume `mysql_data`，`docker compose down` 不会丢数据；彻底删除数据可 `docker compose down -v`。
+
+### 3. reporter-electron（Windows exe，本机运行）
+
+```bash
+cd reporter-electron
+npm install
+npx electron-builder --win portable   # 产物在 dist/，单文件便携版 exe
+```
+
+运行 exe 后把后端地址填 `http://服务器IP:8080`，登录上报账号即可。
+
 ## 致谢
 
 本仓库基于 [xiaoY233/Chat2API](https://github.com/xiaoY233/Chat2API) 修改，感谢原作者的开源贡献。

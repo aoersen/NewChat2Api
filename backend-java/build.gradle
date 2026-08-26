@@ -19,6 +19,10 @@ application {
     mainClass = 'com.chat2api.backend.Chat2ApiBackendApplication'
 }
 
+bootJar {
+    archiveFileName = 'app.jar'
+}
+
 repositories {
     mavenCentral()
 }
