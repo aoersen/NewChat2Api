@@ -1,0 +1,51 @@
+server:
+  port: ${CHAT2API_SERVER_PORT:8080}
+  forward-headers-strategy: framework
+
+spring:
+  application:
+    name: chat2api-backend
+  datasource:
+    url: ${CHAT2API_DB_URL:jdbc:mysql://127.0.0.1:3306/chat2api?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true}
+    username: ${CHAT2API_DB_USERNAME:root}
+    password: ${CHAT2API_DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        jdbc:
+          time_zone: Asia/Shanghai
+  jackson:
+    default-property-inclusion: non_null
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+chat2api:
+  encryption-key: ${CHAT2API_ENCRYPTION_KEY:dev-only-change-this-secret-key}
+  admin:
+    username: ${CHAT2API_ADMIN_USERNAME:admin}
+    default-password: ${CHAT2API_ADMIN_DEFAULT_PASSWORD:admin123456}
+  security:
+    jwt-secret: ${CHAT2API_JWT_SECRET:dev-only-change-this-jwt-secret}
+    jwt-ttl-seconds: ${CHAT2API_JWT_TTL_SECONDS:86400}
+    cors-allowed-origin-patterns: ${CHAT2API_CORS_ALLOWED_ORIGINS:*}
+    max-request-body-bytes: ${CHAT2API_MAX_REQUEST_BODY_BYTES:10485760}
+    rate-limit-window-seconds: ${CHAT2API_RATE_LIMIT_WINDOW_SECONDS:60}
+    auth-rate-limit: ${CHAT2API_AUTH_RATE_LIMIT:10}
+    reporter-rate-limit: ${CHAT2API_REPORTER_RATE_LIMIT:60}
+    v1-rate-limit: ${CHAT2API_V1_RATE_LIMIT:300}
+  proxy:
+    request-timeout-ms: ${CHAT2API_REQUEST_TIMEOUT_MS:60000}
+    retry-count: ${CHAT2API_RETRY_COUNT:3}
+
+logging:
+  level:
+    root: ${CHAT2API_LOG_LEVEL:INFO}

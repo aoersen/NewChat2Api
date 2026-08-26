@@ -1,0 +1,21 @@
+node_modules/
+dist/
+build/
+out/
+target/
+.env
+.env.local
+*.log
+.DS_Store
+.idea/
+.vscode/
+
+# Local tooling / environment (not for public repo)
+.reasonix/
+reasonix.toml
+docs/
+sh/
+nginx.conf
+onlinelogs/
+qwen网页/
+log
